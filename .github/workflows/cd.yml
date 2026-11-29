@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: install cargo-release
-        uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # ratchet:taiki-e/install-action@v2
+        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # ratchet:taiki-e/install-action@v2
         with:
           tool: cargo-release@0.24
       - name: login
