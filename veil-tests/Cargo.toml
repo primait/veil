@@ -10,7 +10,7 @@ veil = { path = "../" }
 [dev-dependencies]
 trybuild = "1"
 regex = "1"
-walkdir = "2"
+walkdir = "3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rand = "0.10"
