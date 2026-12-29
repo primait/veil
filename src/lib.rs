@@ -1,5 +1,6 @@
 #![warn(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
+#![cfg_attr(not(feature = "toggle"), no_std)]
 
 //! Implements [`Debug`] for a struct or enum variant, with certain fields redacted.
 //!
@@ -21,7 +22,7 @@
 //! | `#[redact(partial)]`           |   | If the string is long enough, a small part of the<br>beginning and end will be exposed. If the string is too short to securely expose a portion of it, it will be redacted entirely. |   | Disabled. The entire string will be redacted. |
 //! | `#[redact(with = 'X')]`        |   | Specifies the `char` or the `&str` with which the string will be redacted.                                                                                                           |   | `'*'` \| `"REDACTED"`                          |
 //! | `#[redact(fixed = <integer>)]` |   | If this modifier is present, the length and contents of<br>the string are completely ignored and the string will always<br>be redacted as a fixed number of redaction characters.    |   | Disabled.                                     |
-//! | `#[redact(display)]`           |   | Overrides the redaction behavior to use the type's [`Display`](std::fmt::Display) implementation instead of [`Debug`].                                                               |   | Disabled.                                     |
+//! | `#[redact(display)]`           |   | Overrides the redaction behavior to use the type's [`Display`](core::fmt::Display) implementation instead of [`Debug`].                                                               |   | Disabled.                                     |
 //!
 //! # Redacting All Fields in a Struct or Enum Variant
 //!
@@ -213,14 +214,14 @@
 //! Currently, this macro only supports [`Debug`] formatting with no modifiers (`{:?}`) or the "alternate" modifier (`{:#?}`).
 //! Modifiers like padding, alignment, etc. are not supported as the Rust standard library does not expose any of this behavior for us.
 //!
-//! ## A note on [`Display`](std::fmt::Display)
+//! ## A note on [`Display`](core::fmt::Display)
 //!
-//! This derive macro does **NOT** implement [`Display`](std::fmt::Display). If you want to implement it, you can do so manually.
+//! This derive macro does **NOT** implement [`Display`](core::fmt::Display). If you want to implement it, you can do so manually.
 //!
-//! [`Display`](std::fmt::Display) should NOT be redacted. It is meant to be human-readable, and also has a snowball effect on [`ToString`]
-//! as [`Display`](std::fmt::Display) automatically implements it, leading to confusing and unexpected behavior.
+//! [`Display`](core::fmt::Display) should NOT be redacted. It is meant to be human-readable, and also has a snowball effect on [`alloc::string::ToString`]
+//! as [`Display`](core::fmt::Display) automatically implements it, leading to confusing and unexpected behavior.
 //!
-//! If you want to use a type's [`Display`](std::fmt::Display) implementation during redaction, you can use the `#[redact(display)]` flag described in the [Controlling Redaction](#controlling-redaction) section.
+//! If you want to use a type's [`Display`](core::fmt::Display) implementation during redaction, you can use the `#[redact(display)]` flag described in the [Controlling Redaction](#controlling-redaction) section.
 //!
 //! # Manually Redacting Data
 //!
@@ -230,6 +231,11 @@
 //! * Implement the [`Redactable`] trait manually.
 //! * Use the provided [`RedactorBuilder`](redactor::RedactorBuilder) to build a [`Redactor`](redactor::Redactor) instance.
 //!
+//! # `no_std` support
+//!
+//! Veil requires `alloc` for string formatting and works without `std` by default.
+//! The optional `toggle` feature requires `std` to read environment variables.
+//!
 //! # Environmental Awareness
 //!
 //! In testing environments it may be useful to disable redaction entirely. You can globally disable Veil's redaction behavior at runtime by enabling the *non-default* feature flag `toggle` and:
@@ -238,9 +244,11 @@
 //!
 //! OR
 //!
-//! - Calling the [`veil::disable`](disable) function. See this [example](https://github.com/primait/veil/blob/master/examples/disable_redaction.rs).
+//! - Calling the [`veil::disable`](https://docs.rs/veil/latest/veil/fn.disable.html) function. See this [example](https://github.com/primait/veil/blob/master/examples/disable_redaction.rs).
 //!
 //! These are only checked ONCE for security reasons.
+
+extern crate alloc;
 
 pub use veil_macros::{Redact, Redactable};
 

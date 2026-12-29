@@ -177,7 +177,7 @@ pub(super) fn derive_redact(
             let redact = fmt::generate_redact_call(quote! { &#variant_name }, false, &flags, unused);
 
             // Because the other side is expecting a &str, we need to convert the RedactionFormatter to a String (and then to a &str)
-            quote! { format!("{:?}", #redact).as_str() }
+            quote! { veil::private::format!("{:?}", #redact).as_str() }
         } else {
             variant_name.into_token_stream()
         };
@@ -204,8 +204,8 @@ pub(super) fn derive_redact(
 
     let (impl_generics, ty_generics, where_clause) = generics.split_for_impl();
     Ok(quote! {
-        impl #impl_generics ::std::fmt::Debug for #name_ident #ty_generics #where_clause {
-            fn fmt(&self, fmt: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        impl #impl_generics ::core::fmt::Debug for #name_ident #ty_generics #where_clause {
+            fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
                 #[allow(unused)] // Suppresses unused warning with `#[redact(display)]`
                 let alternate = fmt.alternate();
 

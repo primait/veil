@@ -19,6 +19,9 @@ veil = "0.3.0"
 
 Usage documentation can be found [here](https://docs.rs/veil).
 
+Veil works in `#![no_std]` crates with `alloc` by default. String formatting requires a global allocator.
+The optional `toggle` feature requires `std` to read environment variables.
+
 # Example
 
 The example is explained in detail [here](https://docs.rs/veil).
