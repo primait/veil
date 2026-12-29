@@ -51,14 +51,14 @@ fn try_derive(mut item: syn::DeriveInput) -> Result<TokenStream, syn::Error> {
     let (impl_generics, ty_generics, where_clause) = item.generics.split_for_impl();
     Ok(quote! {
         impl #impl_generics veil::Redactable for #name_ident #ty_generics #where_clause {
-            fn redact(&self) -> String {
+            fn redact(&self) -> veil::private::String {
                 veil::private::derived_redactable(
                     self,
                     veil::private::RedactFlags { #flags }
                 )
             }
 
-            fn redact_into(&self, buffer: &mut dyn ::std::fmt::Write) -> ::std::fmt::Result {
+            fn redact_into(&self, buffer: &mut dyn ::core::fmt::Write) -> ::core::fmt::Result {
                 buffer.write_str(
                     veil::private::derived_redactable(
                         self,

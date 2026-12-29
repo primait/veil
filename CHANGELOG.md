@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support `no_std` with `alloc` when the `toggle` feature is disabled.
+
 ---
 
 ## [0.3.0] - 2025-12-22

@@ -6,7 +6,8 @@ use crate::{
     private::{RedactFlags, RedactionContent, RedactionFormatter, RedactionLength, RedactionTarget},
     util::give_me_a_formatter,
 };
-use std::fmt::{Debug, Display};
+use alloc::string::{String, ToString};
+use core::fmt::{Debug, Display};
 
 /// A wrapped reference to some data that, when formatted as [`Debug`] or [`Display`] (if implemented for `T`), will be redacted.
 ///
@@ -20,8 +21,8 @@ impl<T> Display for RedactWrapped<'_, T>
 where
     T: Display,
 {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        std::fmt::Debug::fmt(
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Debug::fmt(
             &RedactionFormatter {
                 this: RedactionTarget::Display(self.data),
                 flags: *self.flags,
@@ -35,8 +36,8 @@ impl<T> Debug for RedactWrapped<'_, T>
 where
     T: Debug,
 {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        std::fmt::Debug::fmt(
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Debug::fmt(
             &RedactionFormatter {
                 this: RedactionTarget::Debug {
                     this: self.data,
@@ -82,7 +83,7 @@ impl Redactor {
     /// ```
     pub fn redact(&self, data: String) -> String {
         give_me_a_formatter(|fmt| {
-            std::fmt::Debug::fmt(
+            core::fmt::Debug::fmt(
                 &RedactionFormatter {
                     this: RedactionTarget::Display(&data.as_str()),
                     flags: self.0,

@@ -162,13 +162,13 @@ pub(crate) fn generate_redact_call(
         unused.redacted_something();
 
         let specialization = if is_option {
-            quote! { ::std::option::Option::Some(veil::private::RedactSpecialization::Option) }
+            quote! { ::core::option::Option::Some(veil::private::RedactSpecialization::Option) }
         } else {
-            quote! { ::std::option::Option::None }
+            quote! { ::core::option::Option::None }
         };
 
         if field_flags.display {
-            // std::fmt::Display
+            // core::fmt::Display
             quote! {
                 &veil::private::RedactionFormatter {
                     this: veil::private::RedactionTarget::Display(#field_accessor),
@@ -177,7 +177,7 @@ pub(crate) fn generate_redact_call(
                 }
             }
         } else {
-            // std::fmt::Debug
+            // core::fmt::Debug
             quote! {
                 &veil::private::RedactionFormatter {
                     this: veil::private::RedactionTarget::Debug { this: #field_accessor, alternate },

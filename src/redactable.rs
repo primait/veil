@@ -1,3 +1,5 @@
+use alloc::string::String;
+
 /// Types that are sensitive data or PII (Personally Identifiable Information) and can be redact-formatted.
 //
 /// This trait can be manually implemented or derived using the [`Redactable`](derive.Redactable.html) macro.
@@ -13,5 +15,5 @@ pub trait Redactable {
     }
 
     /// Writes this value formatted as a string with all PII/sensitive data redacted into the given buffer.
-    fn redact_into(&self, buffer: &mut dyn std::fmt::Write) -> std::fmt::Result;
+    fn redact_into(&self, buffer: &mut dyn core::fmt::Write) -> core::fmt::Result;
 }

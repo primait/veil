@@ -1,5 +1,7 @@
 //! Tests that ensure that we don't break the packages we publish to crates.io with invalid versions, and keep version in the README.md up to date.
 
+use alloc::string::String;
+
 #[test]
 fn test_readme_version() {
     // Ensure the version in the README is up to date

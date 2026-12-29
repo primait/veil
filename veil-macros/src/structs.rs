@@ -46,7 +46,7 @@ pub(super) fn derive_redact(
     // Convert the name of this struct into a string for use as the first argument to `.debug_struct` or `.debug_tuple`.
     let name_ident_str = name_ident.to_string().into_token_stream();
 
-    // Generate the body of the std::fmt::Debug implementation
+    // Generate the body of the core::fmt::Debug implementation
     let impl_debug = match &s.fields {
         syn::Fields::Named(named) => {
             FormatData::FieldsNamed(named).impl_debug(name_ident_str, top_level_flags, true, unused)?
@@ -64,8 +64,8 @@ pub(super) fn derive_redact(
 
     let (impl_generics, ty_generics, where_clause) = generics.split_for_impl();
     Ok(quote! {
-        impl #impl_generics ::std::fmt::Debug for #name_ident #ty_generics #where_clause {
-            fn fmt(&self, fmt: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        impl #impl_generics ::core::fmt::Debug for #name_ident #ty_generics #where_clause {
+            fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
                 #[allow(unused)] // Suppresses unused warning with `#[redact(display)]`
                 let alternate = fmt.alternate();
 
